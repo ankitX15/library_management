@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library System Login</title> 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Bxq4y0JYSb7Mkp5o1fLM6p0F+Pjs1xqXtT6s6tFQe9Mi9S3v0p5D0nAbGCXaOVca9tik9etf7Z0qG/qbKp1KkQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon">📚</div>
+        <div>
+          <h1>Library Manager</h1>
+          <p>Secure staff access to manage books & users.</p>
+        </div>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="admin" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+      <div class="login-footer">
+        <p>Demo account: <strong>admin / admin</strong></p>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      if (username === 'admin' && password === 'admin') {
+        window.location.href = 'dashboard.html';
+      } else {
+        alert('Incorrect username or password. Use admin/admin.');
+      }
+    });
+  </script>
+</body>
+</html>

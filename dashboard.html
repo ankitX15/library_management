@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Bxq4y0JYSb7Mkp5o1fLM6p0F+Pjs1xqXtT6s6tFQe9Mi9S3v0p5D0nAbGCXaOVca9tik9etf7Z0qG/qbKp1KkQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <div class="loader-overlay hidden" id="loaderOverlay"><div class="loader"></div></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">📚</div>
+        <div>
+          <h2>Library</h2>
+          <span>Management</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-link active" data-section="dashboard"><i class="fa-solid fa-gauge-high"></i>Dashboard</button>
+        <button class="nav-link" data-section="books"><i class="fa-solid fa-book"></i>Book List</button>
+        <button class="nav-link" data-section="add-book"><i class="fa-solid fa-circle-plus"></i>Add Book</button>
+        <button class="nav-link" data-section="users"><i class="fa-solid fa-user-group"></i>Users</button>
+        <button class="nav-link" data-section="add-user"><i class="fa-solid fa-user-plus"></i>Add User</button>
+        <button class="nav-link" data-section="issue"><i class="fa-solid fa-hand-holding-book"></i>Issue Book</button>
+        <button class="nav-link" data-section="return"><i class="fa-solid fa-rotate-left"></i>Return Book</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="mode-toggle" id="modeToggle"><i class="fa-solid fa-moon"></i>Dark Mode</button>
+        <button class="btn btn-ghost" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="sectionTitle">Dashboard</h1>
+          <p class="topbar-meta">Welcome back! Monitor book status and activity.</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="globalSearch" type="search" placeholder="Search books or users..." />
+          </div>
+          <button class="btn btn-secondary" id="quickAddBtn"><i class="fa-solid fa-circle-plus"></i> Add Book</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <section class="page-section" id="dashboardSection">
+          <div class="section-grid cards-grid">
+            <article class="stat-card card-primary">
+              <div>
+                <p>Total Books</p>
+                <h2 id="totalBooks">0</h2>
+              </div>
+              <i class="fa-solid fa-books"></i>
+            </article>
+            <article class="stat-card card-accent">
+              <div>
+                <p>Issued Books</p>
+                <h2 id="issuedBooks">0</h2>
+              </div>
+              <i class="fa-solid fa-book-bookmark"></i>
+            </article>
+            <article class="stat-card card-secondary">
+              <div>
+                <p>Available Books</p>
+                <h2 id="availableBooks">0</h2>
+              </div>
+              <i class="fa-solid fa-check-circle"></i>
+            </article>
+          </div>
+          <div class="card quick-actions">
+            <div class="section-header">
+              <h2>Quick Actions</h2>
+              <span>Fast tools for managing books and users.</span>
+            </div>
+            <div class="action-grid">
+              <button class="action-tile" data-section="add-book"><i class="fa-solid fa-circle-plus"></i><span>Add Book</span></button>
+              <button class="action-tile" data-section="add-user"><i class="fa-solid fa-user-plus"></i><span>Add User</span></button>
+              <button class="action-tile" data-section="books"><i class="fa-solid fa-magnifying-glass"></i><span>Search Book</span></button>
+              <button class="action-tile" data-section="issue"><i class="fa-solid fa-hand-holding-book"></i><span>Issue Book</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="booksSection">
+          <div class="section-header">
+            <div>
+              <h2>Book Inventory</h2>
+              <p>Browse, search, filter, and sort books.</p>
+            </div>
+            <div class="toolbar-row">
+              <div class="input-group small">
+                <label>Filter Category</label>
+                <select id="filterCategory">
+                  <option value="all">All</option>
+                </select>
+              </div>
+              <div class="input-group small">
+                <label>Sort by</label>
+                <select id="sortBooks">
+                  <option value="title">Title</option>
+                  <option value="author">Author</option>
+                  <option value="category">Category</option>
+                  <option value="availability">Availability</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-actions">
+              <div class="search-box small">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="bookSearch" type="search" placeholder="Search books" />
+              </div>
+              <span id="bookCount">0 books found</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Availability</th>
+                  </tr>
+                </thead>
+                <tbody id="booksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="addBookSection">
+          <div class="section-header">
+            <div>
+              <h2>Add New Book</h2>
+              <p>Insert new book details for inventory management.</p>
+            </div>
+          </div>
+          <div class="card form-card">
+            <form id="bookForm" class="form-grid">
+              <div class="input-group">
+                <label for="bookTitle">Title</label>
+                <input id="bookTitle" type="text" placeholder="E.g. Modern JavaScript" required />
+              </div>
+              <div class="input-group">
+                <label for="bookAuthor">Author</label>
+                <input id="bookAuthor" type="text" placeholder="Author name" required />
+              </div>
+              <div class="input-group">
+                <label for="bookISBN">ISBN</label>
+                <input id="bookISBN" type="text" placeholder="978-1234567890" required />
+              </div>
+              <div class="input-group">
+                <label for="bookCategory">Category</label>
+                <input id="bookCategory" type="text" placeholder="Science, Fiction, History" required />
+              </div>
+              <div class="input-group">
+                <label for="bookQuantity">Quantity</label>
+                <input id="bookQuantity" type="number" min="1" value="1" required />
+              </div>
+              <div class="form-actions full-width">
+                <button type="submit" class="btn btn-primary">Save Book</button>
+                <button type="button" class="btn btn-secondary" id="resetBookForm">Clear</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="usersSection">
+          <div class="section-header">
+            <div>
+              <h2>Student Directory</h2>
+              <p>Manage borrowers and review assigned books.</p>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-actions">
+              <div class="search-box small">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="userSearch" type="search" placeholder="Search users" />
+              </div>
+              <span id="userCount">0 users</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>ID</th>
+                    <th>Issued Books</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="addUserSection">
+          <div class="section-header">
+            <div>
+              <h2>Add New User</h2>
+              <p>Create a new borrower profile for the library.</p>
+            </div>
+          </div>
+          <div class="card form-card">
+            <form id="userForm" class="form-grid">
+              <div class="input-group">
+                <label for="userName">Full Name</label>
+                <input id="userName" type="text" placeholder="E.g. Priya Sharma" required />
+              </div>
+              <div class="input-group">
+                <label for="userId">User ID</label>
+                <input id="userId" type="text" placeholder="E.g. u105" required />
+              </div>
+              <div class="form-actions full-width">
+                <button type="submit" class="btn btn-primary">Save User</button>
+                <button type="button" class="btn btn-secondary" id="resetUserForm">Clear</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="issueSection">
+          <div class="section-header">
+            <div>
+              <h2>Issue Book</h2>
+              <p>Assign a book to a student with issue and return dates.</p>
+            </div>
+          </div>
+          <div class="card form-card">
+            <form id="issueForm" class="form-grid">
+              <div class="input-group">
+                <label for="issueUser">Select User</label>
+                <select id="issueUser" required></select>
+              </div>
+              <div class="input-group">
+                <label for="issueBook">Select Book</label>
+                <select id="issueBook" required></select>
+              </div>
+              <div class="input-group">
+                <label for="issueDate">Issue Date</label>
+                <input id="issueDate" type="date" required />
+              </div>
+              <div class="input-group">
+                <label for="returnDate">Return Date</label>
+                <input id="returnDate" type="date" required />
+              </div>
+              <div class="form-actions full-width">
+                <button type="submit" class="btn btn-primary">Issue Book</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="page-section hidden" id="returnSection">
+          <div class="section-header">
+            <div>
+              <h2>Return Requests</h2>
+              <p>Complete returns for currently issued books.</p>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-actions">
+              <span>Return active loans when books come back.</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Book</th>
+                    <th>Borrower</th>
+                    <th>Due Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="returnTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
